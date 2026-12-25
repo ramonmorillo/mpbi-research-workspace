@@ -27,3 +27,7 @@ See [demo walkthrough](docs/DEMO.md) and [architecture](docs/ARCHITECTURE.md). T
 ## Synthetic demonstration v0.3
 
 Versioned bilingual indicator bank, archived entries, draft-only questionnaire application, criterion-level distribution charts, median and quartiles, aggregate CSV. Earlier rounds are immutable in the simulated workflow. These features remain in-memory demonstrations pending Supabase and protocol review. Run `node tests/questionnaire.test.mjs` as well as previous tests.
+
+## Synthetic demonstration v0.4
+
+Scientific reporting module: participation and retention, adjacent-round comparison with explicit exclusion of revised/unrepeated/new items, paired valid-rating changes, Markdown/CSV/JSON outputs and data dictionary. Run `node tests/scientific-report.test.mjs` as well as previous tests. Descriptive only, no real data, no production deployment.

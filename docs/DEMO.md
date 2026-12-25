@@ -12,3 +12,11 @@ The web application is a demonstration only. It simulates 12 panelists and six i
 Run locally with a static HTTP server (e.g. python -m http.server) and visit localhost. Run tests: node tests/consensus.test.mjs && node tests/delphi.test.mjs.
 
 Config is deliberately provisional. No clinical instrument scoring, actual questionnaire, ethical approval, database migration, production authorization, immutable server audit, revised-item versioning or participant authentication implemented. A future backend must enforce all state transitions and authorization independently of browser controls. The app uses no network connections and contains no free-text patient fields. CSV rows contain only final synthetic rating records; absences and assignment counts require the separately displayed participation report.
+
+## v0.3: questionnaire editor and scientific dashboard
+- Open Indicator Bank to create or revise a synthetic indicator in both languages; ID is stable and each revision increments version. Archive/restore also records a revision. The history shows previous wording. No edits to existing open or closed snapshots.
+- To apply revised or new items, close and release Round 1, create Round 2 as draft, select Round 2 and open Indicator Bank. Choose active indicators and apply to the draft explicitly, then open round. Revised items display previous-version feedback with a warning, not a direct change comparison.
+- After closing a round, view coordinator results and filter the distribution chart by criterion; counts, valid N, explicit abstentions, median and Q1–Q3 shown. Quantiles use type 7; a single rating has identical quartiles. No pooling across criteria. Download aggregate CSV containing item versions, thresholds, status and denominators; raw CSV adds item version. Both synthetic.
+- The synthetic item bank and audit are not database-backed or protected by authentication. Edits and exports must be reviewed, and production must enforce these constraints server-side. No clinical instrument thresholds, real data or deployment.
+
+UI smoke check with a minimal DOM shim: `node tests/ui-smoke.test.mjs`. It does not replace browser, accessibility or visual verification.

@@ -1,4 +1,5 @@
 import {summarize} from './consensus.mjs';
+import {descriptive} from './analytics.mjs';
 
 export const CRITERIA=['relevance','clarity','feasibility'];
 export const ITEMS=[
@@ -36,7 +37,7 @@ export function submit(s,id,e){
 export function start(s,id){const r=getRound(s,id);if(r.status!=='draft')throw Error('INVALID_TRANSITION');r.status='open';log(s,'ROUND_OPEN',id);}
 export function close(s,id){const r=getRound(s,id);if(r.status!=='open')throw Error('INVALID_TRANSITION');r.status='closed';log(s,'ROUND_CLOSE',id);}
 export function counts(r){let final=0,draft=0;for(const e of r.eligible){if(r.submissions[e]?.final)final++;else if(r.submissions[e])draft++}return {eligible:r.eligible.length,final,draft,pending:r.eligible.length-final-draft}}
-function aggregate(r){const participants=r.eligible.filter(e=>r.submissions[e]?.final);return r.items.map(it=>({id:it.id,domain:it.domain,criteria:Object.fromEntries(CRITERIA.map(c=>{const ratings=participants.map(e=>r.submissions[e].answers[it.id]?.[c]??null);return [c,summarize(ratings,r.config)]}))}))}
+function aggregate(r){const participants=r.eligible.filter(e=>r.submissions[e]?.final);return r.items.map(it=>({id:it.id,version:it.version??1,domain:it.domain,criteria:Object.fromEntries(CRITERIA.map(c=>{const ratings=participants.map(e=>r.submissions[e].answers[it.id]?.[c]??null);return [c,{...summarize(ratings,r.config),...descriptive(ratings)}]}))}))}
 export function report(s,id){const r=getRound(s,id);if(!['closed','released'].includes(r.status))throw Error('ROUND_NOT_CLOSED');return r.feedback?deep(r.feedback):aggregate(r)}
 export function release(s,id){const r=getRound(s,id);if(r.status!=='closed')throw Error('INVALID_TRANSITION');r.feedback=aggregate(r);r.status='released';log(s,'FEEDBACK_RELEASE',id);}
 export function panelFeedback(s,id,e){const r=getRound(s,id);if(!eligible(r,e)||r.previous===null)return null;const p=getRound(s,r.previous);if(p.status!=='released')return null;const allowed=new Set(r.items.map(i=>i.id));return {rows:deep(p.feedback.filter(x=>allowed.has(x.id))),own:deep(p.submissions[e]?.final?p.submissions[e].answers:{})}}
@@ -46,6 +47,6 @@ export function nextRound(s,id,itemIds){const p=getRound(s,id);if(p.status!=='re
 export function suggested(s,id){return report(s,id).filter(x=>CRITERIA.some(c=>!['accepted','rejected'].includes(x.criteria[c].status))||new Set(CRITERIA.map(c=>x.criteria[c].status)).size>1).map(x=>x.id)}
 // Analytical export contains final submissions only. Explicit abstentions use NA. Unsubmitted assignments omitted.
 export function csv(s,id){const r=getRound(s,id);if(!['closed','released'].includes(r.status))throw Error('ROUND_NOT_CLOSED');
- const header='round,panelist,item,criterion,rating,explicit_abstention,protocol_min_n,accept_threshold,opposition_threshold';
- const lines=[];for(const e of r.eligible){const sub=r.submissions[e];if(!sub?.final)continue;for(const it of r.items)for(const c of CRITERIA){const v=sub.answers[it.id][c];lines.push([id,e,it.id,c,v===null?'':v,v===null?1:0,r.config.minN,r.config.accept,r.config.opposition].join(','))}}
+ const header='round,panelist,item,item_version,criterion,rating,explicit_abstention,protocol_min_n,accept_threshold,opposition_threshold';
+ const lines=[];for(const e of r.eligible){const sub=r.submissions[e];if(!sub?.final)continue;for(const it of r.items)for(const c of CRITERIA){const v=sub.answers[it.id][c];lines.push([id,e,it.id,it.version??1,c,v===null?'':v,v===null?1:0,r.config.minN,r.config.accept,r.config.opposition].join(','))}}
  return [header,...lines].join('\r\n')+'\r\n'}

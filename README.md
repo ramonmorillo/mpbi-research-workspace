@@ -23,3 +23,7 @@ GitHub stores public source code and non-sensitive documentation only. Never com
 ## Synthetic demonstration v0.2
 
 See [demo walkthrough](docs/DEMO.md) and [architecture](docs/ARCHITECTURE.md). The demo supports individual ratings, explicit abstentions, round close, separate criteria, anonymized aggregate feedback, coordinator-selected next round, synthetic CSV and audit log. Data exist only in page memory. It is not a production or authenticated system. Tests: `node tests/consensus.test.mjs && node tests/delphi.test.mjs`.
+
+## Synthetic demonstration v0.3
+
+Versioned bilingual indicator bank, archived entries, draft-only questionnaire application, criterion-level distribution charts, median and quartiles, aggregate CSV. Earlier rounds are immutable in the simulated workflow. These features remain in-memory demonstrations pending Supabase and protocol review. Run `node tests/questionnaire.test.mjs` as well as previous tests.

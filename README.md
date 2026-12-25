@@ -19,3 +19,7 @@ Morillo-Verdugo R et al. The Multidimensional Pharmacotherapy Burden Index (MPBI
 - ES/EN, protocol versioning, reproducible analysis and privacy by design.
 
 GitHub stores public source code and non-sensitive documentation only. Never commit credentials, contact lists, participant responses, patient data or private research documents.
+
+## Synthetic demonstration v0.2
+
+See [demo walkthrough](docs/DEMO.md) and [architecture](docs/ARCHITECTURE.md). The demo supports individual ratings, explicit abstentions, round close, separate criteria, anonymized aggregate feedback, coordinator-selected next round, synthetic CSV and audit log. Data exist only in page memory. It is not a production or authenticated system. Tests: `node tests/consensus.test.mjs && node tests/delphi.test.mjs`.

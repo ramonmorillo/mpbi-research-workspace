@@ -20,3 +20,9 @@ Config is deliberately provisional. No clinical instrument scoring, actual quest
 - The synthetic item bank and audit are not database-backed or protected by authentication. Edits and exports must be reviewed, and production must enforce these constraints server-side. No clinical instrument thresholds, real data or deployment.
 
 UI smoke check with a minimal DOM shim: `node tests/ui-smoke.test.mjs`. It does not replace browser, accessibility or visual verification.
+
+## v0.4: scientific reporting
+- The Scientific report tab is available after closing a round. Report participant flow, response rate, previous final participants reinvited, retained, not retained/not reinvited, and current final without previous final. Retention uses only previous final participants reinvited as denominator.
+- Adjacent rounds: compare same item version and wording under identical configuration, by separate criterion, showing previous/current valid N, high share, difference in percentage points, paired valid N and median of individual rating differences. New/revised/not repeated items remain listed with reason and no quantitative difference. Configuration changes disable quantitative comparison. No imputation, significance tests or causal conclusions.
+- Download synthetic Markdown report, participation CSV, comparison CSV when available, a JSON snapshot containing aggregate report data and versioned item wording, and JSON codebook. Reports contain no identifiers of panelists. Raw response export stays separate. Snapshot includes configuration, counts and item wording but is not a cryptographic signature or official approved report.
+- Tests: node tests/scientific-report.test.mjs. Browser/visual QA and production governance still required.

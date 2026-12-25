@@ -39,3 +39,7 @@ Version-scoped evidence links, candidate references from the conceptual MPBI pub
 ## Scoring Lab v0.6
 
 Synthetic-only numerical sandbox with normalized relative weights, five predefined complete/incomplete domains, equal-weight sum, exploratory observed-only renormalization, mathematical missing-data bounds, illustrative max comparator, one-at-a-time sensitivity, complete-case rank effects, CSV/JSON. Not a clinical scoring algorithm: no clinical cutoffs, recommendations or individual patient data. Run `node tests/scoring.test.mjs` as well as previous tests.
+
+## Supabase boundary v0.7 — candidate, NOT deployed
+
+See [database design and release gates](database/README.md), [draft SQL](database/schema-draft.sql) and [local isolation test fixture](database/test-isolation.sql). The draft covers core Delphi persistence only, restricts all records to synthetic studies, and is not a generated migration. It has not been executed against PostgreSQL. All browser modules remain offline. `node tests/sql-contract.test.mjs` verifies static contract markers, not runtime database security. No Supabase project has been created or modified.

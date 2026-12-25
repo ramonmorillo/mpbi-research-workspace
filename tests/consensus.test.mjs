@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {summarize} from '../consensus.mjs';
+assert.equal(summarize([7,7,7,7,3]).status,'unresolved');
+assert.equal(summarize([7,8,9,7,8,8,7,9,1,5]).status,'accepted');
+assert.equal(summarize([1,2,3,1,2,2,3,1,7,5]).status,'rejected');
+assert.equal(summarize([9,9,null]).status,'insufficient');
+assert.deepEqual(summarize([null,null]),{n:0,low:0,mid:0,high:0,missing:2,highShare:null,lowShare:null,status:'insufficient'});
+assert.throws(()=>summarize([0]));
+assert.throws(()=>summarize(['7']));
+assert.throws(()=>summarize([7],{minN:0}));
+console.log('8 synthetic tests passed');

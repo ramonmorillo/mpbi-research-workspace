@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.sqlite
+*.db
+exports/
+private/
+real-data/
+.DS_Store

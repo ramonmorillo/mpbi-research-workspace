@@ -31,3 +31,7 @@ Versioned bilingual indicator bank, archived entries, draft-only questionnaire a
 ## Synthetic demonstration v0.4
 
 Scientific reporting module: participation and retention, adjacent-round comparison with explicit exclusion of revised/unrepeated/new items, paired valid-rating changes, Markdown/CSV/JSON outputs and data dictionary. Run `node tests/scientific-report.test.mjs` as well as previous tests. Descriptive only, no real data, no production deployment.
+
+## Evidence trace v0.5
+
+Version-scoped evidence links, candidate references from the conceptual MPBI publication, simulated source/link reviews, proposed and reviewed decision events, coverage metrics, CSV/JSON exports. Primary-text evaluation remains pending. No clinical scoring or automatic changes to questionnaires. Run `node tests/evidence.test.mjs` as well as previous tests.

@@ -35,3 +35,7 @@ Scientific reporting module: participation and retention, adjacent-round compari
 ## Evidence trace v0.5
 
 Version-scoped evidence links, candidate references from the conceptual MPBI publication, simulated source/link reviews, proposed and reviewed decision events, coverage metrics, CSV/JSON exports. Primary-text evaluation remains pending. No clinical scoring or automatic changes to questionnaires. Run `node tests/evidence.test.mjs` as well as previous tests.
+
+## Scoring Lab v0.6
+
+Synthetic-only numerical sandbox with normalized relative weights, five predefined complete/incomplete domains, equal-weight sum, exploratory observed-only renormalization, mathematical missing-data bounds, illustrative max comparator, one-at-a-time sensitivity, complete-case rank effects, CSV/JSON. Not a clinical scoring algorithm: no clinical cutoffs, recommendations or individual patient data. Run `node tests/scoring.test.mjs` as well as previous tests.

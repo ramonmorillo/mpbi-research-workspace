@@ -4,3 +4,5 @@
 .seg.pending{background:#687b88}.tablewrap td{vertical-align:top}
 
 .field select{max-width:100%;width:100%;text-overflow:ellipsis}.bank-editor a{overflow-wrap:anywhere}
+
+.lab-weight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.lab-domain{padding:10px 0;border-bottom:1px solid #e1e9ed}.lab-domain input[type=range]{width:100%;accent-color:#287c64}.lab-score{padding:8px 0}.lab-score-row{display:flex;justify-content:space-between;gap:12px}.lab-score-track{height:12px;background:#e4edf0;border-radius:6px;overflow:hidden}.lab-score-fill{display:block;height:100%;background:#287c64}.lab-score:nth-of-type(3) .lab-score-fill{background:#5277a0}.lab-score:nth-of-type(4) .lab-score-fill{background:#7b699e}

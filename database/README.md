@@ -31,3 +31,6 @@ Official references checked:
 - https://supabase.com/docs/guides/api/securing-your-api
 - https://supabase.com/docs/guides/database/postgres/row-level-security
 - https://supabase.com/docs/guides/database/functions
+
+## v0.8 extension (candidate only)
+Apply evidence-draft.sql **after** schema-draft.sql only on disposable local Supabase. It adds seven private append-only tables: source, source review, version-bound link, link review, decision, frozen decision references, decision review. Coordinator-only read/write through checked RPCs; no identity actor fields returned. One terminal review per entry; correction requires separate approved design (no overwrite). Decisions retain evidence status and content at proposal time, and never edit instrument versions. No evidence source verification or scientific approval implied. Workspace context exposes active study membership and role-filtered rounds; role checks still occur independently on every operation. Evidence test fixture and static contract check are prepared but not executed on PostgreSQL. Read backend/AUTH-CONTRACT.md before enabling Auth. No create-study/round/item provisioning API or real invitations yet; no live frontend adapter imported. Existing v0.7 notes describe the core slice.

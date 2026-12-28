@@ -1,0 +1,10 @@
+{
+  "name": "mpbi-research-workspace",
+  "version": "0.11.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"build:live": "node scripts/build-live.mjs", "test:live": "node tests/live-config.test.mjs && node tests/session-controller.test.mjs && node tests/pilot-ui.test.mjs && node tests/api-adapter.test.mjs"},
+  "dependencies": {"@supabase/supabase-js": "2.121.0"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}

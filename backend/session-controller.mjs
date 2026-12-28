@@ -57,6 +57,9 @@ export function createSessionController(client,{onChange=()=>{}}={}){
   refresh:()=>run(context),
   openRound:(sid,rid)=>withRound(sid,rid,null,(s,r)=>{if(s.role==='coordinator')return api.coordinatorRound(sid,rid);if(s.role==='panelist')return api.panelRound(sid,rid);throw fail('ROLE_OR_ROUND_DENIED');}),
   saveAnswer:(sid,rid,item,criterion,rating,abstain=false)=>withRound(sid,rid,'panelist',()=>api.saveAnswer(sid,rid,item,criterion,rating,abstain),{write:true,allowed:['open']}),
+  // Fast draft path: cached context is a UI guard only. SQL rechecks current actor,
+  // assignment, consent, deadline, round and final lock in the atomic batch.
+  saveAnswersBatch:(sid,rid,answers)=>run(async t=>{const {r}=locate(state.studies,sid,rid,'panelist');if(r.status!=='open')throw fail('ROLE_OR_ROUND_DENIED');const n=await api.saveAnswersBatch(sid,rid,answers);assertCurrent(t);await verify(bound);assertCurrent(t);if(n!==answers.length)throw fail('WRITE_STATUS_UNCERTAIN');return n;},{write:true}),
   submit:(sid,rid)=>withRound(sid,rid,'panelist',()=>api.submit(sid,rid),{write:true,allowed:['open']}),
   transition:(sid,rid,target)=>withRound(sid,rid,'coordinator',()=>api.transition(sid,rid,target),{write:true,allowed:({open:['draft'],closed:['open'],released:['closed']})[target]??[]}),
   analystExport:(sid,rid)=>withRound(sid,rid,'analyst',()=>api.analystExport(sid,rid),{allowed:['closed','released']}),

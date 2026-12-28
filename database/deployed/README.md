@@ -1,3 +1,5 @@
+> **v0.12 additive migration (2026-12-28):** `20261228100127_mpbi_synthetic_draft_batch.sql` adds the authenticated-only batch RPC, delegates every rating to the existing checked single-answer function, and commits atomically. Verified 15 wrappers, no anonymous execution, the valid batch, invalid-item rollback, duplicate rejection, final-response lock and outsider denial in a rolled-back synthetic fixture. Existing 12 answers and two submissions preserved. The advisor additionally reports project-wide leaked-password protection disabled; review before real onboarding, without unilateral shared Auth changes.
+
 # Synthetic database installation — 2026-12-28
 
 The initial MPBI database was installed in the designated multi-project Supabase sandbox (PostgreSQL 17). These files record the **exact applied SQL** under server-reported migration versions. They are historical records, not an automatic deployment pipeline. Do not replay them on the existing instance.

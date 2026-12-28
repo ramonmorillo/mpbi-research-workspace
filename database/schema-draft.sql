@@ -123,7 +123,7 @@ end $$;
 create trigger round_guard before update on mpbi_private.rounds for each row execute function mpbi_private.round_guard();
 
 -- Defense in depth against accidental owner edits (not a tamper-proof audit against database admins).
-create function mpbi_private.answer_guard() returns trigger language plpgsql set search_path='' as $
+create function mpbi_private.answer_guard() returns trigger language plpgsql set search_path='' as $$
 declare sid uuid; rid uuid; pid uuid; r mpbi_private.rounds%rowtype;
 begin
  if tg_op='DELETE' then sid:=old.study_id;rid:=old.round_id;pid:=old.panelist_id;else sid:=new.study_id;rid:=new.round_id;pid:=new.panelist_id;end if;
@@ -131,9 +131,9 @@ begin
  select * into r from mpbi_private.rounds where study_id=sid and round_id=rid for update;
  if r.status is distinct from 'open' or (r.deadline is not null and clock_timestamp()>=r.deadline) or exists(select 1 from mpbi_private.submissions where study_id=sid and round_id=rid and panelist_id=pid and final_at is not null) then raise exception 'answer locked' using errcode='55000';end if;
  if tg_op='DELETE' then return old;end if;return new;
-end $;
+end $$;
 create trigger answer_guard before insert or update or delete on mpbi_private.answers for each row execute function mpbi_private.answer_guard();
-create function mpbi_private.submission_guard() returns trigger language plpgsql set search_path='' as $
+create function mpbi_private.submission_guard() returns trigger language plpgsql set search_path='' as $$
 declare r mpbi_private.rounds%rowtype; expected bigint; actual bigint;
 begin
  if tg_op='DELETE' then raise exception 'submission deletion prohibited' using errcode='55000';end if;
@@ -145,7 +145,7 @@ begin
  select count(*) into actual from mpbi_private.answers where study_id=new.study_id and round_id=new.round_id and panelist_id=new.panelist_id;
  if expected=0 or actual<>expected then raise exception 'incomplete response' using errcode='55000';end if;
  end if;return new;
-end $;
+end $$;
 create trigger submission_guard before insert or update or delete on mpbi_private.submissions for each row execute function mpbi_private.submission_guard();
 
 -- Private authorization helpers: user identity from verified Auth JWT; no user metadata authorization.

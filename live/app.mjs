@@ -1,7 +1,8 @@
 import {createClient} from '@supabase/supabase-js';
 import {createSessionController} from '../backend/session-controller.mjs';
 import {PILOT_EMAILS,validateConfig,validatePilotEmail} from './config.mjs';
-const {url,key}=validateConfig(__MPBI_CONFIG__);
+try {
+const {url,key}=validateConfig(__MPBI_CONFIG__.url,__MPBI_CONFIG__.key);
 const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);let lang='es',busy=false,data=null,studyId=null,roundId=null,msg='',loginForm=null;
 const tr=(a,b)=>lang==='es'?a:b;const roles={coordinator:['Coordinación','Coordinator'],panelist:['Experto','Panelist'],analyst:['Análisis','Analyst'],recruiter:['Reclutamiento','Recruiter']};const criteria={relevance:['Relevancia','Relevance'],clarity:['Claridad','Clarity'],feasibility:['Factibilidad','Feasibility']};const label=(m,k)=>tr(...m[k]);
@@ -23,3 +24,10 @@ function render(){document.documentElement.lang=lang;$('language').textContent=l
  if(study.role==='analyst')pane.append(button(tr('Consultar exportación','View export'),()=>run(async()=>{data=await s.analystExport(studyId,roundId)}),'primary'),...(data?[el('pre',JSON.stringify(data,null,2))]:[]));
 }
 $('logout').addEventListener('click',()=>run(async()=>{clear();await s.signOut()}));$('language').addEventListener('click',()=>{lang=lang==='es'?'en':'es';render()});render();
+} catch (error) {
+ const notice=document.getElementById('notice');
+ const message=document.getElementById('message');
+ if(notice) notice.textContent='No se ha podido iniciar el piloto conectado. / Unable to start the connected pilot.';
+ if(message) message.textContent='No introduzcas credenciales. Solicita revisión técnica. / Do not enter credentials. Request technical review.';
+ console.error('MPBI_STARTUP_FAILED',error?.message==='INVALID_PILOT_CONFIG'?'INVALID_PILOT_CONFIG':'INITIALIZATION_ERROR');
+}

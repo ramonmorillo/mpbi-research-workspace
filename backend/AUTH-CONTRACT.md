@@ -1,3 +1,5 @@
+> **v0.10 update:** See [session boundary and activation gates](PILOT-PLAN.md); the database was installed in v0.9. The original plan below predates installation. No live Auth or invitations are activated by this release.
+
 # Inactive Supabase integration contract (v0.8)
 
 No account, project, secret, mail or login flow is provisioned. The public browser still runs the offline demo; the adapter module is not imported by the app. No dependency added. A future pinned supabase-js client can be injected into createApiAdapter; tests use a mock, not real HTTP. Calls use getUser (session verification), only the explicit mpbi_api schema and allowlisted functions; actual authorization is repeated in SQL per action. No generic RPC method, user-supplied actor or role, implicit retry of a write, browser service key, or persistent credential storage implemented. The context endpoint filters active memberships and rounds; it is navigation metadata, not client granted permissions. Synthetic-only check remains at database level.

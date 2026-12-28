@@ -24,6 +24,10 @@ export function createApiAdapter(client){
   saveAnswer:(study,round,item,criterion,rating,abstain=false)=>{
    if(typeof abstain!=='boolean'||(abstain?rating!==null:(!Number.isInteger(rating)||rating<1||rating>9)))throw Error('INVALID_RATING');
    return call('save_answer',{...sr(study,round),p_item:code(item),p_criterion:one(criterion,['relevance','clarity','feasibility']),p_rating:rating,p_abstain:abstain})},
+  saveAnswersBatch:(study,round,answers)=>{
+   if(!Array.isArray(answers)||answers.length<1||answers.length>50)throw Error('INVALID_BATCH');
+   const keys=new Set();const batch=answers.map(a=>{const item=code(a.item),criterion=one(a.criterion,['relevance','clarity','feasibility']);const k=item+'|'+criterion;if(keys.has(k)||typeof a.abstain!=='boolean'||(a.abstain?a.rating!==null:(!Number.isInteger(a.rating)||a.rating<1||a.rating>9)))throw Error('INVALID_BATCH');keys.add(k);return {item,criterion,rating:a.rating,abstain:a.abstain};});
+   return call('save_answers_batch',{...sr(study,round),p_answers:batch});},
   submit:(study,round)=>call('submit',sr(study,round)),
   transition:(study,round,target)=>call('transition',{...sr(study,round),p_target:one(target,['open','closed','released'])}),
   evidenceSnapshot:study=>call('evidence_snapshot',{p_study:id(study)}),
@@ -37,3 +41,4 @@ export function createApiAdapter(client){
   reviewDecision:(study,decision,state,note)=>call('decision_review',{p_study:id(study),p_decision:id(decision),p_state:one(state,['approved','rejected']),p_note:text(note)})
  });
 }
+

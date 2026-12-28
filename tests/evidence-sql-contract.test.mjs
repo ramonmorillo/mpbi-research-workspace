@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const sql=readFileSync(new URL('../database/evidence-draft.sql',import.meta.url),'utf8');
+const fixture=readFileSync(new URL('../database/test-evidence.sql',import.meta.url),'utf8');
+const tables=[...sql.matchAll(/create table mpbi_private\.([a-z_]+)/g)].map(m=>m[1]);assert.equal(tables.length,7);
+for(const t of tables)assert.ok(sql.includes("'"+t+"'"),'RLS/immutable list '+t);
+assert.ok(sql.includes('enable row level security'));assert.ok(sql.includes('immutable_evidence'));
+assert.ok(sql.includes('revoke all on table mpbi_private.%I from public, anon, authenticated'));
+const wrappers=[...sql.matchAll(/create function mpbi_api\.[^;]+/g)];assert.equal(wrappers.length,8);assert.ok(wrappers.every(m=>m[0].includes('security invoker')));
+assert.equal([...sql.matchAll(/grant execute on function mpbi_api\./g)].length,8);
+assert.ok(sql.includes("mpbi_private.actor(p_study,'coordinator')"));assert.ok(sql.includes('auth.uid()'));
+assert.ok(sql.includes('foreign key(study_id,link_id,item_code,version)'));
+assert.ok(sql.includes('evidence_snapshot jsonb not null'));
+assert.ok(sql.includes('source not reviewed'));assert.ok(sql.includes('round version mismatch'));
+assert.ok(sql.includes("to_jsonb(d)-'study_id'-'actor_user_id'"));
+assert.ok(fixture.includes('cross study read'));assert.ok(fixture.includes('panelist evidence access'));assert.ok(fixture.trim().endsWith('rollback;'));
+console.log('Static evidence SQL contract checks passed (NOT database execution/security tests)');

@@ -43,3 +43,7 @@ Synthetic-only numerical sandbox with normalized relative weights, five predefin
 ## Supabase boundary v0.7 — candidate, NOT deployed
 
 See [database design and release gates](database/README.md), [draft SQL](database/schema-draft.sql) and [local isolation test fixture](database/test-isolation.sql). The draft covers core Delphi persistence only, restricts all records to synthetic studies, and is not a generated migration. It has not been executed against PostgreSQL. All browser modules remain offline. `node tests/sql-contract.test.mjs` verifies static contract markers, not runtime database security. No Supabase project has been created or modified.
+
+## v0.8 — evidence persistence and inactive API adapter
+
+See [candidate evidence extension](database/evidence-draft.sql), [SQL fixture](database/test-evidence.sql) and [authentication/integration contract](backend/AUTH-CONTRACT.md). No actual migration, connection or Auth deployment. Mock adapter and static contract tests only; PostgreSQL execution required before deployment. The existing offline browser is unchanged.

@@ -55,3 +55,7 @@ See [installation record](database/deployed/README.md). Historical v0.7–0.8 de
 ## v0.10 — session boundary and bilingual role pilot
 
 Open [local role pilot](pilot/index.html) for a separate offline demonstration of panelist, coordinator, analyst and reserved recruiter flow. See [pilot activation gates](backend/PILOT-PLAN.md). Real Auth, API schema exposure, provisioning and invites are not activated. Node tests: `node tests/session-controller.test.mjs && node tests/pilot-ui.test.mjs` (mock transport and DOM shim).
+
+## v0.11 — live synthetic pilot build (activation pending)
+
+[Live pilot instructions](live/README.md): official pinned Supabase SDK, exact project and fictional-account allowlists, memory-only sessions, explicit build CSP and a separate build output. Provisioning script verified using rolled-back synthetic fixtures against PostgreSQL. Actual API exposure and test Auth accounts require dashboard configuration, and actual authenticated REST/browser validation remains outstanding. The offline demo is unchanged. No deployment, no real data, no invitations.

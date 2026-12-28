@@ -1,3 +1,5 @@
+> **2026-12-28 update:** The synthetic-only core and evidence have now been applied and tested on the designated sandbox. See [verified installation record](deployed/README.md). The following historical candidate design notes predate installation; do not replay draft scripts on the installed database.
+
 # MPBI database boundary — draft v0.7 (NOT deployed)
 This PR deliberately contains a **candidate SQL script**, not a generated migration. There is no Supabase CLI, Docker or PostgreSQL executable in the authoring environment; SQL has not been executed. Do not copy it into a live project. No Supabase account/project has been created or modified.
 

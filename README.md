@@ -47,3 +47,11 @@ See [database design and release gates](database/README.md), [draft SQL](databas
 ## v0.8 — evidence persistence and inactive API adapter
 
 See [candidate evidence extension](database/evidence-draft.sql), [SQL fixture](database/test-evidence.sql) and [authentication/integration contract](backend/AUTH-CONTRACT.md). No actual migration, connection or Auth deployment. Mock adapter and static contract tests only; PostgreSQL execution required before deployment. The existing offline browser is unchanged.
+
+## v0.9 — verified synthetic database installation
+
+See [installation record](database/deployed/README.md). Historical v0.7–0.8 deployment statements above predate this milestone.
+
+## v0.10 — session boundary and bilingual role pilot
+
+Open [local role pilot](pilot/index.html) for a separate offline demonstration of panelist, coordinator, analyst and reserved recruiter flow. See [pilot activation gates](backend/PILOT-PLAN.md). Real Auth, API schema exposure, provisioning and invites are not activated. Node tests: `node tests/session-controller.test.mjs && node tests/pilot-ui.test.mjs` (mock transport and DOM shim).
